@@ -18,7 +18,9 @@ def v(slug):
 
 
 def fmt(x, dp=2):
-    s = f"{x:,.{dp}f}".rstrip("0").rstrip(".")
+    s = f"{x:,.{dp}f}"
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
     return s
 
 
@@ -152,7 +154,7 @@ INK = "#16232c"
 MUT = "#58585A"
 LINE = "#dbe3e8"
 W_, H_ = 720, 340
-L, R, T, B = 64, 700, 30, 286
+L, R, T, B = 112, 692, 34, 286
 
 
 def card(title, unit, svg, source):
@@ -217,7 +219,8 @@ acts = [
                  accent_i=0, ymax=110, suffix="%"),
           src("egypt_share_50"))),
     ("The discount is per kilowatt-hour, so a 500 kWh household collects 5.5 times the poorest subsidy",
-     ["Multiply the band by the share the state covers and the transfer appears. At 50 kWh it is 37.5 "
+     ["Multiply the consumption in each band by the share the state covers and the monthly "
+      "transfer becomes a number. At 50 kWh it is 37.5 "
       "kilowatt-hours' worth of subsidy a month. At 500 kWh it is 205, five and a half times as much, "
       "for a household with ten times the consumption.",
       "That arithmetic is the whole distribution. A lifeline tariff is progressive on the rate and "
@@ -233,7 +236,8 @@ acts = [
      ["Nigeria runs the same design with one difference: the state records the gap as an obligation and "
       "then leaves it unpaid. The 2025 obligation was NGN 1.928 trillion, against an allowed tariff of "
       "0.08 dollars a kWh and an African average of 0.19.",
-      "The utility recovers less than its cost, so it cannot fund the network. Losses ran at 37.03% "
+      "The utility recovers less than its full cost, so it cannot fund the network it bills against. "
+      "Losses ran at 37.03% "
       "against 20.54% allowed, and collection at 77.6%. A household that receives a discount it never "
       "sees in cash pays the difference in outages, in diesel, and in the power that disappears before "
       "it is billed."],
@@ -246,20 +250,19 @@ acts = [
      ["The unpaid gap does not disappear. It becomes debt, and the debt becomes a line in the tariff. "
       "Pakistan's circular debt passed PKR 2.6 trillion in FY2025, and the effective tariff moved from "
       "12.5 to 34.45 rupees a kWh in ten years.",
-      "The bottom quintile pays 22.44 rupees against 11.72 in 2018, and 37% of that bill is the "
+      "At 22.44 rupees the bottom quintile pays nearly double its 2018 bill, and 37% of that is the "
       "circular-debt surcharge. The freeze produced the increase it was meant to prevent, and it "
       "delivered the increase to the household it was meant to protect."],
      card("Pakistan's poorest band carries a 37% debt surcharge",
           "Bottom quintile tariff (PKR per kWh), 2018 and 2025.",
           bars_v(["2018", "2025"], [v("pakistan_poor_2018"), v("pakistan_poor_2025")],
-                 ["11.72", "22.44"], accent_i=1, ymax=26, dp=0),
+                 ["11.72", "22.44"], accent_i=1, ymax=26, dp=1),
           src("pakistan_poor_2025"))),
     ("India pays 21.32% of revenue in cash and the gap fell to 0.07 rupees",
-     ["India separates the two questions. The tariff is set against the cost of supply, and the "
+     ["India separates the two questions. Its tariff is set against the cost of supply, and the "
       "affordability gap is paid to the utility as a billed subsidy: INR 2,40,992 crore, 21.32% of "
       "revenue, in FY2024-25.",
-      "The result is a sector that is solvent because the transfer arrives, not because the gap was "
-      "hidden. The cash-adjusted gap fell from 0.32 to 0.07 rupees a kWh, and discoms posted a profit "
+      "Solvency follows the transfer, not the suppression of the gap. The cash-adjusted gap fell from 0.32 to 0.07 rupees a kWh, and discoms posted a profit "
       "after tax of INR 2,701 crore after two years of losses.",
       "The decision follows: publish the cost of supply for each band, convert the implicit discount "
       "into a named transfer, and pay it on time. A government can protect the household and still send "
@@ -410,6 +413,12 @@ ref_body = ('<section class="act"><h2>' + str(len(LEDGER)) + ' figures from ' + 
             '<th>Date</th><th>Figures</th></tr></thead><tbody>' +
             "".join(f'<tr><td><a href="{u}">{p}</a></td><td>{d}</td><td>{dt}</td><td>{n}</td></tr>'
                     for (p, d, dt, u), n in sorted(docs.items())) +
+            '<p>The ledger is the only source a page may draw from. Each row is one figure, with the '
+            'publisher, the document, the edition date, the URL and whether the value was read in the '
+            'document or computed from other rows. A computed row carries its formula in the note '
+            'column, so the arithmetic can be repeated rather than trusted. Where a regulator has not '
+            'issued a figure the cell stays empty and the page says so, because an estimate presented '
+            'as a published number is the one error that cannot be corrected later.</p>'
             '</tbody></table></div><p class="count">' + str(len(LEDGER)) + ' figures, ' +
             str(len(docs)) + ' documents</p><p>Two rows are computed rather than quoted: the subsidy per '
             'household is consumption multiplied by one minus the published share, and the ratio between '
