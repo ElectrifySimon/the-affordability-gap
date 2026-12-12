@@ -11,7 +11,7 @@
   "Is a lifeline tariff not already targeted at poor households?",
   "What changes for a household that cannot pay the bill today?"
  ],
- "governing_thought": "The subsidy follows consumption, so the 500 kWh household takes 5.5 times more",
+ "governing_thought": "A 500 kWh household collects the largest subsidy in Egypt",
  "supports": [
   {
    "id": "s1",
@@ -24,7 +24,7 @@
   },
   {
    "id": "s2",
-   "claim": "Nigeria booked 1.928 trillion naira of the same discount and never paid it",
+   "claim": "Nigeria booked 1.928 trillion naira and lost 37% of its power",
    "evidence": [
     "nigeria_subsidy_2025",
     "nigeria_atc_2025",

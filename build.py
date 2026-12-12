@@ -223,13 +223,13 @@ acts = [
       "That arithmetic is the whole distribution. A lifeline tariff is progressive on the rate and "
       "regressive on the amount, because the amount is proportional to use. The household best able to "
       "pay receives the largest subsidy, and no targeting list, registry or social worker is involved."],
-     card("The same discount hands a 500 kWh household 5.5 times the subsidy",
+     card("A 500 kWh household collects 5.5 times the subsidy of the poorest",
           "Subsidy per household (kWh-equivalent a month), Egypt, 2026.",
           bars_v(["50 kWh", "500 kWh"], [v("egypt_subsidy_50"), v("egypt_subsidy_500")],
                  [fmt(v("egypt_subsidy_50"), 1), fmt(v("egypt_subsidy_500"), 0)],
                  accent_i=1, ymax=240),
           src("egypt_share_50", "egypt_subsidy_500"))),
-    ("Nigeria booked 1.928 trillion naira of the same discount and never paid it",
+    ("Nigeria booked 1.928 trillion naira and lost 37% of its power",
      ["Nigeria runs the same design with one difference: the state records the gap as an obligation and "
       "then leaves it unpaid. The 2025 obligation was NGN 1.928 trillion, against an allowed tariff of "
       "0.08 dollars a kWh and an African average of 0.19.",
@@ -283,7 +283,7 @@ root_body += (f'<section class="act"><h2>{res[0]}</h2>' + "".join(f"<p>{p}</p>" 
               f'<div class="stat"><div class="num">2,701</div><div class="cap">crore rupees of profit after tax, from a loss the year before</div></div>'
               f'</div>' + res[2] + "</section>")
 
-GOV = "The subsidy follows consumption, so the 500 kWh household takes 5.5 times more"
+GOV = "A 500 kWh household collects the largest subsidy in Egypt"
 root = page("index.html", GOV + " · Affordability 2026", "What the discount does",
             GOV,
             "Egypt pays 104.2 billion pounds to hold the household share at a quarter of cost. The "
@@ -292,33 +292,53 @@ root = page("index.html", GOV + " · Affordability 2026", "What the discount doe
             root_body, "home")
 
 # insights
+def gap_chart():
+    cats = ["50 kWh", "200 kWh", "500 kWh", "2,000 kWh"]
+    vals = [100 - v("egypt_share_50"), 100 - v("egypt_share_200"),
+            100 - v("egypt_share_500"), 100 - v("egypt_share_2000")]
+    return card("Treasury pays 75 cents of every dollar at the 50 kWh band",
+                "Share of cost of supply covered by the budget (%), Egypt, 2026.",
+                bars_h(cats, vals, [fmt(x, 0) for x in vals], accent_i=0, suffix="%"),
+                src("egypt_share_50", "egypt_share_2000"))
+
+
 ins_body = """
-<section class="act"><h2>Publish the cost of supply for every band</h2>
+<section class="act"><h2>Publishing the cost of supply puts 75% of the 50 kWh bill on the budget</h2>
 <p>The schedule already exists inside the regulator and the ministry. Publishing it as a cost per kWh
-for each band turns the tariff into a statement that can be audited, and the subsidy into a number
-that a parliament can vote on rather than a residual that appears after the fact.</p>
-<p>Egypt is the model, not because the transfer is well designed but because the taper is public. The
-share paid rises from 25% at 50 kWh to 100% at 2,000 kWh, which is why the distribution of the
-subsidy can be computed by anyone with the tariff sheet.</p>
-</section>
-<section class="act"><h2>Convert the discount into a named transfer</h2>
+for each band turns the tariff into a statement that can be audited, and the subsidy into a number a
+parliament votes on rather than a residual that appears after the fact.</p>
+<p>Egypt is the model, not because the transfer is designed well but because the taper is public: the
+household pays 25% at 50 kWh, 42% at 200, 59% at 500 and the full cost at 2,000. The share the
+treasury covers is the same schedule read from the other side, which is why the incidence can be
+computed by anyone holding the tariff sheet.</p>
+""" + gap_chart() + """</section>
+<section class="act"><h2>A named transfer of 21.32% of revenue reaches the household at 0.07 rupees</h2>
 <p>A discount is invisible to the household and uncapped in the aggregate. A transfer against the
-billed subsidy is visible, budgeted and payable. India pays 21.32% of utility revenue this way, and
-the utility stays solvent because the money arrives rather than because the gap was suppressed.</p>
-<p>The mechanism needs no targeting registry. The transfer is paid to the utility against the
+billed subsidy is visible, budgeted and payable. India pays 21.32% of utility revenue this way and the
+utility stays solvent because the money arrives rather than because the gap was suppressed.</p>
+<p>The mechanism needs no targeting registry: the transfer is paid to the utility against the
 difference between the cost of supply and the tariff for the named bands, and the household keeps a
 price signal at the margin.</p>
-</section>
-<section class="act"><h2>Pay it on time, because the alternative is a surcharge</h2>
-<p>Nigeria booked 1.928 trillion naira and did not pay it; losses ran at 37.03% and collection at
-77.6%. Pakistan booked the same kind of gap, and its poorest band now carries 37% debt surcharge on a
-tariff that rose from 11.72 to 22.44 rupees since 2018.</p>
+<div class="stats">
+<div class="stat"><div class="num">21.32%</div><div class="cap">of utility revenue paid as billed subsidy, India, FY2024-25</div></div>
+<div class="stat"><div class="num">0.07</div><div class="cap">rupees a kWh, the cash-adjusted gap, from 0.32</div></div>
+<div class="stat"><div class="num">2,701</div><div class="cap">crore rupees of profit after tax, from a loss the year before</div></div>
+</div></section>
+<section class="act"><h2>Paying late turns a 1.928 trillion naira gap into a 37% surcharge</h2>
+<p>Three countries carry the same obligation in three different places. Nigeria books the discount and does
+not pay it, so the utility runs losses of 37.03% against 20.54% allowed and collects 77.6% of what it
+bills. Pakistan defers the gap into the tariff, where the bottom quintile now carries a 37% surcharge
+on 22.44 rupees a kWh. India pays it in cash and closes the gap to 0.07.</p>
+<div class="tablewrap"><table><thead><tr><th>Instrument</th><th>Size</th><th>Where it lands</th></tr></thead><tbody>
+<tr><td>Unpaid, Nigeria</td><td>NGN 1.928 trillion</td><td>Losses at 37.03%, collection at 77.6%</td></tr>
+<tr><td>Deferred, Pakistan</td><td>37% of the bottom-quintile bill</td><td>22.44 PKR a kWh, up from 11.72 in 2018</td></tr>
+<tr><td>Paid, India</td><td>21.32% of utility revenue</td><td>Gap at 0.07 INR a kWh and a sector profit</td></tr>
+</tbody></table></div>
 <p>The household pays either way. The only choice is whether it pays through a budget line it can see
-or through a surcharge it cannot.</p>
-</section>
+or through a surcharge it cannot, and the table above is what each of the three choices costs.</p></section>
 """
-ins = page("insights/index.html", "The affordability gap, paid rather than discounted · 2026",
-           "What fixes it", "Price the tariff at cost and pay the gap as a transfer",
+ins = page("insights/index.html", "Price the tariff at cost and pay 21.32% of revenue · 2026",
+           "What fixes it", "Price the tariff at cost and pay 21.32% of revenue",
            "Three moves, each with a number attached: publish the cost of supply, convert the discount "
            "into a billed transfer, and pay it on time. India does all three at 21.32% of revenue.",
            ins_body, "insights")
@@ -330,7 +350,13 @@ kpis = [
     ("0.07", "India's cash-adjusted gap, rupees a kWh", "Down from 0.32, with subsidy paid at 21.32% of revenue"),
     ("12% vs 3.8%", "Cost of capital, Africa against Europe", "The spread that the tariff has to carry"),
 ]
-dash_body = "<section class=\"act\"><h2>Four numbers the tariff has to carry</h2>" + \
+dash_body = ("<section class=\"act\"><h2>4 numbers the 2026 tariff has to carry</h2>"
+    "<p>The four figures below are the ones a regulator can move and a household cannot. Egypt holds "
+    "the household share at a quarter of cost and pays the difference from the budget. Nigeria sets a "
+    "tariff at 42% of its peers and loses more than a third of the power before it is billed. India "
+    "pays the gap in cash and the gap shrinks. The last number is not a lever inside any one country: "
+    "the cost of capital in Africa runs three times the European rate, and the tariff carries it "
+    "whether or not the regulator names it.</p>" +
     '<div class="kpis">' + "".join(
         f'<div class="kpi"><div class="lab">{l}</div><div class="val">{n}</div><div class="sub">{s}</div></div>'
         for n, l, s in [(k[0], k[1], k[2]) for k in kpis]) + "</div>" + \
@@ -340,7 +366,7 @@ dash_body = "<section class=\"act\"><h2>Four numbers the tariff has to carry</h2
                 [v("gpp_africa_res_q3_2026"), v("gpp_asia_res_q3_2026"),
                  v("gpp_europe_res_q3_2026"), v("gpp_world_res_q3_2026")],
                 ["0.141", "0.088", "0.260", "0.179"], accent_i=0, ymax=0.32, dp=3),
-         src("gpp_world_res_q3_2026")) + "</section>"
+         src("gpp_world_res_q3_2026")) + "</section>")
 
 rows = [
     ("Egypt", "25% at 50 kWh", "104.2", "not published", "not published", "egypt_share_50"),
@@ -348,7 +374,12 @@ rows = [
     ("Pakistan", "34.45", "2,600+", "not published", "not published", "pakistan_tariff_2025"),
     ("India", "0.07 gap", "21.32% of revenue", "15.04", "97.00", "india_gap_fy25"),
 ]
-dash_body += ('<section class="act"><h2>A country ledger with one source per figure</h2>'
+dash_body += ('<section class="act"><h2>4 countries, one published figure per cell</h2>'
+              '<p>Each row is a different way of measuring the same obligation. Egypt publishes the '
+              'share of cost the household pays, Nigeria the allowed tariff in dollars, Pakistan the '
+              'delivered tariff in rupees, India the gap between what the utility recovers and what it '
+              'costs to serve. Read side by side, a low price is not the same fact as a small gap, and '
+              'only one of the four can say what its subsidy costs.</p>'
               '<div class="tablewrap"><table id="ledger"><thead><tr>'
               '<th data-sort>Country</th><th data-sort>Household price</th><th data-sort>Subsidy</th>'
               '<th data-sort>Losses %</th><th data-sort>Collection %</th></tr></thead><tbody>' +
