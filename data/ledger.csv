@@ -1,0 +1,40 @@
+figure,value,unit,publisher,document,date,url,kind,note
+solar_lcoe_2024,0.043,[USD/kWh],IRENA,"Renewable Power Generation Costs in 2024, global weighted average",2025-07,https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024,quoted,Site sits behind a WAF; PDF read directly in the research pull
+wind_lcoe_2024,0.034,[USD/kWh],IRENA,"ibid., onshore wind global weighted average",2025-07,https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024,quoted,
+wind_lcoe_africa_2024,0.051,[USD/kWh],IRENA,"ibid., Africa onshore wind",2025-07,https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024,quoted,
+wind_lcoe_europe_2024,0.052,[USD/kWh],IRENA,"ibid., Europe onshore wind",2025-07,https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024,quoted,
+wacc_africa_2024,12,[%],IRENA,"ibid., assumed cost of capital, Africa",2025-07,https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024,quoted,
+wacc_europe_2024,3.8,[%],IRENA,"ibid., assumed cost of capital, Europe",2025-07,https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024,quoted,
+egypt_share_50,25,[% of cost of supply],"Ministry of Electricity, Egypt","Household tariff schedule, August 2026 increase, via Ahram Online",2026-08,https://english.ahram.org.eg/,quoted,Band at 50 kWh a month
+egypt_share_200,42,[% of cost of supply],"Ministry of Electricity, Egypt","ibid., band at 200 kWh",2026-08,https://english.ahram.org.eg/,quoted,
+egypt_share_500,59,[% of cost of supply],"Ministry of Electricity, Egypt","ibid., band at 500 kWh",2026-08,https://english.ahram.org.eg/,quoted,
+egypt_share_2000,100,[% of cost of supply],"Ministry of Electricity, Egypt","ibid., band at 2,000 kWh",2026-08,https://english.ahram.org.eg/,quoted,
+egypt_subsidy_50,37.5,[kWh-equivalent of subsidy a month],Own calculation,50 kWh x (1 - 0.25),2026-08,https://english.ahram.org.eg/,computed,Subsidy per household = consumption x (1 - share paid)
+egypt_subsidy_500,205,[kWh-equivalent of subsidy a month],Own calculation,500 kWh x (1 - 0.59),2026-08,https://english.ahram.org.eg/,computed,"Same formula, band at 500 kWh"
+egypt_subsidy_ratio,5.5,[times],Own calculation,205 / 37.5,2026-08,https://english.ahram.org.eg/,computed,Ratio of subsidy received by the 500 kWh household to the 50 kWh household
+egypt_budget_2026,104.2,[EGP billion],"Ministry of Electricity, Egypt","FY2026/27 subsidy budget line, via EnterpriseAM",2026-08,https://enterpriseam.com/,quoted,Up 39% on the previous year
+egypt_gas_share,70,[%],Mada Masr,Share of natural gas supplies absorbed by power generation,2026-05,https://www.madamasr.com/,quoted,
+nigeria_subsidy_2025,1.928,[NGN trillion],NERC,"2025 Annual Report, federal subsidy obligation",2026-08,https://nercc.gov.ng/,quoted,Gap between cost-reflective and allowed tariff
+nigeria_tariff_2025,0.08,[USD/kWh],NERC,"ibid., average allowed end-user tariff",2026-08,https://nercc.gov.ng/,quoted,
+nigeria_peer_avg,0.19,[USD/kWh],NERC,"ibid., average of comparator African markets",2026-08,https://nercc.gov.ng/,quoted,
+nigeria_atc_2025,37.03,[%],NERC,"ibid., aggregate technical, commercial and collection losses",2026-08,https://nercc.gov.ng/,quoted,Allowed level 20.54%
+nigeria_atc_allowed,20.54,[%],NERC,"ibid., allowed ATC&C",2026-08,https://nercc.gov.ng/,quoted,
+nigeria_collection_2025,77.6,[%],NERC,"ibid., collection efficiency",2026-08,https://nercc.gov.ng/,quoted,
+pakistan_tariff_2015,12.5,[PKR/kWh],PIDE,"Knowledge Brief 135, effective tariff",2025,https://pide.org.pk/,quoted,
+pakistan_tariff_2025,34.45,[PKR/kWh],PIDE,"ibid., effective tariff 2025",2025,https://pide.org.pk/,quoted,
+pakistan_poor_2018,11.72,[PKR/kWh],PIDE,"ibid., bottom quintile tariff 2018",2025,https://pide.org.pk/,quoted,
+pakistan_poor_2025,22.44,[PKR/kWh],PIDE,"ibid., bottom quintile tariff 2025",2025,https://pide.org.pk/,quoted,
+pakistan_debt_share_poor,37,[% of tariff],PIDE,"ibid., circular-debt surcharge inside the bottom quintile tariff",2025,https://pide.org.pk/,quoted,
+pakistan_circular_debt,2.6,[PKR trillion],PIDE,"ibid., circular debt FY2025",2025,https://pide.org.pk/,quoted,Above this figure
+india_pat_fy25,2701,[INR crore],PFC,"Report on Performance of Power Utilities 2024-25, discom profit after tax",2026-02,https://www.pfcindia.co.in/,quoted,"After -60,431 and -27,022 crore in the two prior years"
+india_gap_fy25,0.07,[INR/kWh],PFC,"ibid., cash-adjusted ACS-ARR gap",2026-02,https://www.pfcindia.co.in/,quoted,
+india_gap_fy24,0.32,[INR/kWh],PFC,"ibid., cash-adjusted ACS-ARR gap FY2023-24",2026-02,https://www.pfcindia.co.in/,quoted,
+india_subsidy_share_fy25,21.32,[% of revenue],PFC,"ibid., tariff subsidy billed",2026-02,https://www.pfcindia.co.in/,quoted,"INR 2,40,992 crore"
+india_atc_fy25,15.04,[%],PFC,"ibid., AT&C losses",2026-02,https://www.pfcindia.co.in/,quoted,
+india_collection_fy25,97.00,[%],PFC,"ibid., collection efficiency",2026-02,https://www.pfcindia.co.in/,quoted,
+sdg7_unserved_2023,666,[million people],Tracking SDG7,Tracking SDG7: The Energy Progress Report 2025,2025,https://trackingsdg7.esmap.org/,quoted,565 million in Sub-Saharan Africa
+ember_re_share_2025,33.8,[% of global generation],Ember,Global Electricity Review 2026,2026-04,https://ember-energy.org/latest-insights/global-electricity-review-2026/,quoted,
+gpp_world_res_q3_2026,0.179,[USD/kWh],GlobalPetrolPrices,"Household electricity prices, world average",2026-Q3,https://www.globalpetrolprices.com/electricity_prices/,quoted,
+gpp_africa_res_q3_2026,0.141,[USD/kWh],GlobalPetrolPrices,"ibid., Africa average",2026-Q3,https://www.globalpetrolprices.com/electricity_prices/,quoted,
+gpp_asia_res_q3_2026,0.088,[USD/kWh],GlobalPetrolPrices,"ibid., Asia average",2026-Q3,https://www.globalpetrolprices.com/electricity_prices/,quoted,
+gpp_europe_res_q3_2026,0.260,[USD/kWh],GlobalPetrolPrices,"ibid., Europe average",2026-Q3,https://www.globalpetrolprices.com/electricity_prices/,quoted,

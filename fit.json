@@ -1,0 +1,24 @@
+{
+ "verdict": "pass",
+ "answers": [
+  {
+   "question": "If the state already pays the subsidy, why not just keep the tariff low?",
+   "answered": true,
+   "section": "s1"
+  },
+  {
+   "question": "Is a lifeline tariff not already targeted at poor households?",
+   "answered": true,
+   "section": "s1"
+  },
+  {
+   "question": "What changes for a household that cannot pay the bill today?",
+   "answered": true,
+   "section": "s3"
+  }
+ ],
+ "would_the_reader_act": "yes with this change",
+ "gaps": [
+  "No household-level incidence data: the 5.5 ratio is a schedule arithmetic, not a survey measurement"
+ ]
+}

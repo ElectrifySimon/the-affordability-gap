@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-shell="story/v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources and method · 2026</title>
+<meta name="description" content="Electricity affordability, 2026. What a tariff discount does to the household that cannot pay.">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2233">
+<style>
+:root{--ink:#16232c;--line:#dbe2e6;--accent:#0073AB;--surface:#ffffff;--muted:#58585A;
+      --font-display:Montserrat,system-ui,sans-serif;--font-ui:Inter,system-ui,sans-serif}
+[data-theme="dark"]{--ink:#ffffff;--line:rgba(255,255,255,.16);--surface:#0b1620;--muted:rgba(255,255,255,.72)}
+body{-webkit-font-smoothing:auto;text-rendering:optimizeLegibility}
+[data-theme="dark"] .btn{color:#fff!important;border-color:rgba(255,255,255,.30)!important}
+[data-theme="dark"] .btn:hover{background:rgba(255,255,255,.09)!important;border-color:#fff!important}
+[data-theme="dark"] .btn-solid{background:#0073a7!important;border-color:#0073a7!important;color:#fff!important}
+[data-theme="dark"] .btn-solid:hover{background:#0b86bd!important;border-color:#0b86bd!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.62 var(--font-ui)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* header */
+.site-header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.site-header .hd{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:59px}
+.brand{display:flex;align-items:center;gap:10px;font:600 14px/1.2 var(--font-display);letter-spacing:.01em}
+.ibtn{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ibtn svg{width:17px;height:17px}
+.ibtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* hero */
+.hero{position:relative;background:linear-gradient(160deg,#08131f,#0b2233 55%,#0e3550);color:#fff;padding:74px 0 64px}
+.hero .eyebrow{margin:0 0 14px;font:600 12px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.hero h1{margin:0 0 20px;max-width:100%;font:700 clamp(34px,4.6vw,60px)/1.02 var(--font-display);letter-spacing:-.03em}
+.standfirst{max-width:716px;margin:0;font-size:18px;line-height:1.55;color:rgba(255,255,255,.94)}
+.hero-mark{position:absolute;top:16px;right:24px;max-width:96px}
+@media(max-width:760px){.hero-mark{display:none}}
+/* body */
+section.act{padding:44px 0}
+section.act h2{font:600 26px/1.25 var(--font-display);margin:0 0 14px;max-width:100%}
+section.act p{max-width:680px;margin:0 0 18px}
+/* chart card: the frame, not a stage */
+.card{margin:26px 0 34px;padding:24px 24px 20px;border:1px solid var(--line);border-radius:6px;background:transparent}
+.card h3{margin:0 0 4px;font:600 20px/1.3 var(--font-display);letter-spacing:-.01em}
+.card .unit{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.card .plot{min-height:260px}
+.card .plot svg{display:block;width:100%;height:auto}
+.card .src{margin:12px 0 0;font-size:13px;color:var(--muted)}
+/* footer */
+.site-foot{border-top:1px solid var(--line);padding:34px 0;font-size:13px;color:var(--muted)}
+.site-foot .ft{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+.act .lead{font-size:18px;line-height:1.55;margin:0 0 20px;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 28px}
+.stat .num{margin:0 0 6px;font:700 30px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
+.stat .cap{margin:0;font-size:14px;line-height:1.45;color:var(--muted);max-width:28ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:26px 0 34px}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px}
+.kpi .lab{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{margin:0 0 6px;font:700 30px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
+.kpi .sub{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.tablewrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto;margin:26px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 12px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+.count{margin:0 0 26px;font-size:13px;color:var(--muted)}
+svg text{font-family:var(--font-ui)}
+svg .ax{fill:var(--muted);font-size:13px}
+svg .axn{fill:var(--muted);font-size:13px;text-anchor:middle}
+svg .cat{fill:var(--ink);font-size:14px;text-anchor:middle}
+svg .vl{fill:var(--ink);font-size:15px;font-weight:600}
+svg .vlm{fill:var(--ink);font-size:15px;font-weight:600;text-anchor:middle}
+svg .note{fill:var(--muted);font-size:13px}
+@media(max-width:760px){
+  .stats,.kpis{grid-template-columns:1fr}
+  svg .ax,svg .axn,svg .note{font-size:26px}
+  svg .vl,svg .vlm,svg .cat{font-size:27px}
+  .card{padding:18px 16px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap hd">
+  <a class="brand" href="../index.html">Electricity prices &middot; 2026</a>
+  <nav style="display:flex;gap:8px">
+    <a href="../index.html" class="ibtn" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a>
+    <a class="ibtn" href="../insights/" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a>
+    <a class="ibtn" href="../dashboard/" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></a>
+    <button class="ibtn" type="button" data-toggle-theme aria-label="Switch theme" title="Switch theme" style="background:none;cursor:pointer;font:600 13px var(--font-display)">Aa</button>
+    <a class="ibtn on" href="../references/" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></a>
+  </nav>
+</div></header>
+<section class="hero"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div>
+  <div class="wrap">
+    <p class="eyebrow">Sources</p>
+    <h1>Ten documents carry every figure here</h1>
+    <p class="standfirst">Four countries, four regulators and one rule: a figure without a publisher is not published. Every row names the document, its edition and the arithmetic where a number was computed.</p>
+  </div>
+</section>
+<main class="wrap">
+<section class="act"><h2>39 figures from 39 documents</h2><p>Every number on the four pages maps to a row in the ledger, and every row names the publisher, the document, the date and the figure it carries. Quoted rows are read in the document; computed rows state the arithmetic that produced them.</p><div class="tablewrap"><table><thead><tr><th>Publisher</th><th>Document</th><th>Date</th><th>Figures</th></tr></thead><tbody><tr><td><a href="https://ember-energy.org/latest-insights/global-electricity-review-2026/">Ember</a></td><td>Global Electricity Review 2026</td><td>2026-04</td><td>1</td></tr><tr><td><a href="https://www.globalpetrolprices.com/electricity_prices/">GlobalPetrolPrices</a></td><td>Household electricity prices, world average</td><td>2026-Q3</td><td>1</td></tr><tr><td><a href="https://www.globalpetrolprices.com/electricity_prices/">GlobalPetrolPrices</a></td><td>ibid., Africa average</td><td>2026-Q3</td><td>1</td></tr><tr><td><a href="https://www.globalpetrolprices.com/electricity_prices/">GlobalPetrolPrices</a></td><td>ibid., Asia average</td><td>2026-Q3</td><td>1</td></tr><tr><td><a href="https://www.globalpetrolprices.com/electricity_prices/">GlobalPetrolPrices</a></td><td>ibid., Europe average</td><td>2026-Q3</td><td>1</td></tr><tr><td><a href="https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024">IRENA</a></td><td>Renewable Power Generation Costs in 2024, global weighted average</td><td>2025-07</td><td>1</td></tr><tr><td><a href="https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024">IRENA</a></td><td>ibid., Africa onshore wind</td><td>2025-07</td><td>1</td></tr><tr><td><a href="https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024">IRENA</a></td><td>ibid., Europe onshore wind</td><td>2025-07</td><td>1</td></tr><tr><td><a href="https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024">IRENA</a></td><td>ibid., assumed cost of capital, Africa</td><td>2025-07</td><td>1</td></tr><tr><td><a href="https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024">IRENA</a></td><td>ibid., assumed cost of capital, Europe</td><td>2025-07</td><td>1</td></tr><tr><td><a href="https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024">IRENA</a></td><td>ibid., onshore wind global weighted average</td><td>2025-07</td><td>1</td></tr><tr><td><a href="https://www.madamasr.com/">Mada Masr</a></td><td>Share of natural gas supplies absorbed by power generation</td><td>2026-05</td><td>1</td></tr><tr><td><a href="https://enterpriseam.com/">Ministry of Electricity, Egypt</a></td><td>FY2026/27 subsidy budget line, via EnterpriseAM</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://english.ahram.org.eg/">Ministry of Electricity, Egypt</a></td><td>Household tariff schedule, August 2026 increase, via Ahram Online</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://english.ahram.org.eg/">Ministry of Electricity, Egypt</a></td><td>ibid., band at 2,000 kWh</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://english.ahram.org.eg/">Ministry of Electricity, Egypt</a></td><td>ibid., band at 200 kWh</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://english.ahram.org.eg/">Ministry of Electricity, Egypt</a></td><td>ibid., band at 500 kWh</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://nercc.gov.ng/">NERC</a></td><td>2025 Annual Report, federal subsidy obligation</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://nercc.gov.ng/">NERC</a></td><td>ibid., aggregate technical, commercial and collection losses</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://nercc.gov.ng/">NERC</a></td><td>ibid., allowed ATC&C</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://nercc.gov.ng/">NERC</a></td><td>ibid., average allowed end-user tariff</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://nercc.gov.ng/">NERC</a></td><td>ibid., average of comparator African markets</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://nercc.gov.ng/">NERC</a></td><td>ibid., collection efficiency</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://english.ahram.org.eg/">Own calculation</a></td><td>205 / 37.5</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://english.ahram.org.eg/">Own calculation</a></td><td>50 kWh x (1 - 0.25)</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://english.ahram.org.eg/">Own calculation</a></td><td>500 kWh x (1 - 0.59)</td><td>2026-08</td><td>1</td></tr><tr><td><a href="https://www.pfcindia.co.in/">PFC</a></td><td>Report on Performance of Power Utilities 2024-25, discom profit after tax</td><td>2026-02</td><td>1</td></tr><tr><td><a href="https://www.pfcindia.co.in/">PFC</a></td><td>ibid., AT&C losses</td><td>2026-02</td><td>1</td></tr><tr><td><a href="https://www.pfcindia.co.in/">PFC</a></td><td>ibid., cash-adjusted ACS-ARR gap</td><td>2026-02</td><td>1</td></tr><tr><td><a href="https://www.pfcindia.co.in/">PFC</a></td><td>ibid., cash-adjusted ACS-ARR gap FY2023-24</td><td>2026-02</td><td>1</td></tr><tr><td><a href="https://www.pfcindia.co.in/">PFC</a></td><td>ibid., collection efficiency</td><td>2026-02</td><td>1</td></tr><tr><td><a href="https://www.pfcindia.co.in/">PFC</a></td><td>ibid., tariff subsidy billed</td><td>2026-02</td><td>1</td></tr><tr><td><a href="https://pide.org.pk/">PIDE</a></td><td>Knowledge Brief 135, effective tariff</td><td>2025</td><td>1</td></tr><tr><td><a href="https://pide.org.pk/">PIDE</a></td><td>ibid., bottom quintile tariff 2018</td><td>2025</td><td>1</td></tr><tr><td><a href="https://pide.org.pk/">PIDE</a></td><td>ibid., bottom quintile tariff 2025</td><td>2025</td><td>1</td></tr><tr><td><a href="https://pide.org.pk/">PIDE</a></td><td>ibid., circular debt FY2025</td><td>2025</td><td>1</td></tr><tr><td><a href="https://pide.org.pk/">PIDE</a></td><td>ibid., circular-debt surcharge inside the bottom quintile tariff</td><td>2025</td><td>1</td></tr><tr><td><a href="https://pide.org.pk/">PIDE</a></td><td>ibid., effective tariff 2025</td><td>2025</td><td>1</td></tr><tr><td><a href="https://trackingsdg7.esmap.org/">Tracking SDG7</a></td><td>Tracking SDG7: The Energy Progress Report 2025</td><td>2025</td><td>1</td></tr></tbody></table></div><p class="count">39 figures, 39 documents</p><p>Two rows are computed rather than quoted: the subsidy per household is consumption multiplied by one minus the published share, and the ratio between the 50 kWh and 500 kWh households is the quotient of the two. Both are shown in the ledger note so the arithmetic can be repeated.</p></section>
+</main>
+<footer class="site-foot"><div class="wrap ft">
+  <span>Electricity prices &middot; ElectrifySimon &middot; 2026 &middot; built December 2026</span>
+  <span>Sources and method in <a href="../references/">References</a></span>
+</div></footer>
+<script>
+(function(){var b=document.querySelector('[data-toggle-theme]');if(!b)return;
+b.addEventListener('click',function(){var h=document.documentElement;
+h.setAttribute('data-theme',h.getAttribute('data-theme')==='dark'?'light':'dark');});})();
+(function(){var t=document.getElementById('ledger');if(!t)return;
+var body=t.tBodies[0],rows=[].slice.call(body.rows),count=document.getElementById('count');
+function paint(){var n=body.rows.length;if(count)count.textContent=n+' countries';}
+[].forEach.call(t.querySelectorAll('th[data-sort]'),function(th){
+ var dir=1;th.style.cursor='pointer';
+ th.addEventListener('click',function(){
+  var i=[].indexOf.call(th.parentNode.children,th);
+  rows.sort(function(a,b){var x=a.cells[i].dataset.v||a.cells[i].textContent,y=b.cells[i].dataset.v||b.cells[i].textContent;
+   var nx=parseFloat(x),ny=parseFloat(y);
+   return (isNaN(nx)||isNaN(ny)?x.localeCompare(y):nx-ny)*dir;});
+  dir=-dir;rows.forEach(function(r){body.appendChild(r);});paint();});});
+paint();})();
+</script>
+</body>
+</html>

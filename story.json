@@ -1,0 +1,41 @@
+{
+ "acts": [
+  {
+   "role": "hook",
+   "axis": "actor",
+   "exhibit": "egypt_share_50",
+   "claim": "Egypt's poorest household pays 25% of supply and the state pays 104.2 billion pounds",
+   "therefore": "the state is already buying affordability, just not by household"
+  },
+  {
+   "role": "complication",
+   "axis": "component",
+   "exhibit": "egypt_subsidy_ratio",
+   "claim": "The discount is per kilowatt-hour, so a 500 kWh household collects 5.5 times the poorest subsidy",
+   "therefore": "the money follows consumption rather than poverty"
+  },
+  {
+   "role": "turn",
+   "axis": "geography",
+   "exhibit": "nigeria_subsidy_2025",
+   "claim": "Nigeria booked 1.928 trillion naira of the same discount and never paid it",
+   "assumption": "a low tariff protects the household that cannot pay",
+   "therefore": "an unpaid discount is a loan from the household, repaid in losses"
+  },
+  {
+   "role": "consequence",
+   "axis": "time",
+   "exhibit": "pakistan_poor_2025",
+   "claim": "Pakistan's poorest band now carries 37% debt surcharge, 11.72 to 22.44 rupees since 2018",
+   "therefore": "the bill arrives later and lands on the same household"
+  },
+  {
+   "role": "resolution",
+   "axis": "decision",
+   "exhibit": "india_gap_fy25",
+   "claim": "India pays 21.32% of revenue in cash and the gap fell to 0.07 rupees",
+   "decision_ref": "publish the gap as a transfer, price the tariff at cost",
+   "therefore": "the decision the brief asks for"
+  }
+ ]
+}

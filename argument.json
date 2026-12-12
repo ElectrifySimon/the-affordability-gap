@@ -1,0 +1,57 @@
+{
+ "commission": "Affordability piece: why cheap electricity has not made the bill affordable",
+ "audience": {
+  "who": "IRENA retail tariff and subsidy advisers, ministry energy economists",
+  "knows": "generation cost curves, that renewables are cheapest",
+  "does_not_know": "that a tariff discount scales with consumption, and what an explicit paid subsidy does instead"
+ },
+ "decision": "Publish the tariff at cost of supply and pay the affordability gap as a cash transfer against the billed subsidy on the lowest bands",
+ "hardest_questions": [
+  "If the state already pays the subsidy, why not just keep the tariff low?",
+  "Is a lifeline tariff not already targeted at poor households?",
+  "What changes for a household that cannot pay the bill today?"
+ ],
+ "governing_thought": "The subsidy follows consumption, so the 500 kWh household takes 5.5 times more",
+ "supports": [
+  {
+   "id": "s1",
+   "claim": "Egypt's poorest household pays 25% of supply and the state pays 104.2 billion pounds",
+   "evidence": [
+    "egypt_share_50",
+    "egypt_budget_2026"
+   ],
+   "kills_counter": "the claim that a lifeline tariff targets the poor"
+  },
+  {
+   "id": "s2",
+   "claim": "Nigeria booked 1.928 trillion naira of the same discount and never paid it",
+   "evidence": [
+    "nigeria_subsidy_2025",
+    "nigeria_atc_2025",
+    "nigeria_collection_2025"
+   ],
+   "kills_counter": "the claim that an unpaid subsidy costs the household nothing"
+  },
+  {
+   "id": "s3",
+   "claim": "India pays 21.32% of revenue in cash and the gap fell to 0.07 rupees",
+   "evidence": [
+    "india_subsidy_share_fy25",
+    "india_gap_fy25",
+    "india_pat_fy25"
+   ],
+   "kills_counter": "the claim that a cost-reflective tariff is unaffordable"
+  }
+ ],
+ "counter": {
+  "reading": "A low tariff is the only protection a poor household has, because a cash transfer never reaches it",
+  "answer": "India transfers against the billed subsidy to the utility, not to the household, so no targeting machinery is needed and the sector stays solvent",
+  "evidence": [
+   "india_subsidy_share_fy25"
+  ]
+ },
+ "out_of_scope": [
+  "wholesale market design",
+  "metering technology choices"
+ ]
+}
