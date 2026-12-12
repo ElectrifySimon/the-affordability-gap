@@ -27,9 +27,10 @@ a{color:inherit;text-decoration:none}
 /* header */
 .site-header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
 .site-header .hd{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:59px}
-.brand{display:flex;align-items:center;gap:10px;font:600 14px/1.2 var(--font-display);letter-spacing:.01em}
-.ibtn{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.ibtn svg{width:17px;height:17px}
+.brand{display:flex;align-items:center;gap:10px;font:600 14px/1.2 var(--font-display);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nav{display:flex;gap:8px;flex:none}
+.ibtn{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ibtn svg{width:18px;height:18px}
 .ibtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
 /* hero */
 .hero{position:relative;background:linear-gradient(160deg,#08131f,#0b2233 55%,#0e3550);color:#fff;padding:74px 0 64px}
@@ -51,7 +52,20 @@ section.act p{max-width:680px;margin:0 0 18px}
 .card .src{margin:12px 0 0;font-size:13px;color:var(--muted)}
 /* footer */
 .site-foot{border-top:1px solid var(--line);padding:34px 0;font-size:13px;color:var(--muted)}
-.site-foot .ft{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.ft{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.ft-left{display:flex;flex-direction:column;gap:4px}
+.ft-brand{color:var(--ink);font-weight:600}
+.ft a{display:inline-flex;align-items:center;min-height:32px;color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.ft a:hover{border-bottom-color:var(--accent)}
+@media(max-width:560px){
+  .site-header .hd{gap:8px;min-height:56px}
+  .brand{font-size:12.5px}
+  .brand-year{display:none}
+  .nav{gap:0}
+  .ibtn{width:42px;height:42px}
+  .site-foot{padding:26px 0}
+  .site-foot .ft{flex-direction:column;gap:14px}
+}
 
 .act .lead{font-size:18px;line-height:1.55;margin:0 0 20px;max-width:680px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 28px}
@@ -85,8 +99,8 @@ svg .note{fill:var(--muted);font-size:13px}
 </head>
 <body>
 <header class="site-header"><div class="wrap hd">
-  <a class="brand" href="../index.html">Electricity prices &middot; 2026</a>
-  <nav style="display:flex;gap:8px">
+  <a class="brand" href="../index.html">Electricity prices<span class="brand-year"> &middot; 2026</span></a>
+  <nav class="nav">
     <a class="ibtn" href="../index.html" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a>
     <a class="ibtn on" href="../insights/" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a>
     <a class="ibtn" href="../dashboard/" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></a>
@@ -139,8 +153,11 @@ or through a surcharge it cannot, and the table above is what each of the three 
 
 </main>
 <footer class="site-foot"><div class="wrap ft">
-  <span>Electricity prices &middot; ElectrifySimon &middot; 2026 &middot; built December 2026</span>
-  <span>Sources and method in <a href="../references/">References</a></span>
+  <div class="ft-left">
+    <span class="ft-brand">Electricity prices &middot; ElectrifySimon</span>
+    <span>Built December 2026</span>
+  </div>
+  <div class="ft-right">Sources and methods in <a href="../references/">References</a></div>
 </div></footer>
 <script>
 (function(){var b=document.querySelector('[data-toggle-theme]');if(!b)return;
